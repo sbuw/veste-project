@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", sans-serif;
+  --font-serif: "Inter", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand: #0A0A0B;
+  --color-brand-accent: #6366F1; /* Electric Indigo */
+  --color-surface: #0A0A0B; 
+  --color-card: #141416;
+  --color-border: #262626;
+  --color-text-main: #FAFAFA;
+  --color-text-muted: #A1A1AA;
+
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-text-main font-sans antialiased selection:bg-brand-accent/30;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sans font-semibold tracking-tight leading-[1.1] text-text-main;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full transition-colors hover:bg-white/20;
+  }
+
+  ::-webkit-scrollbar-corner {
+    @apply bg-surface;
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+}
+
+/* Modern SaaS Card: Glassy look with subtle borders */
+.vintage-card {
+  @apply bg-card/50 backdrop-blur-xl border border-border p-8 transition-all duration-300 relative flex flex-col h-full rounded-2xl;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.vintage-card:hover {
+  @apply border-brand-accent/50 bg-card/80 -translate-y-1;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Modern SaaS Button */
+.vintage-button {
+  @apply bg-brand-accent text-white px-6 py-2.5 font-sans font-medium rounded-xl transition-all hover:bg-brand-accent/90 hover:shadow-[0_0_20px_rgba(99,102,241,0.4)] active:scale-[0.98] flex items-center justify-center gap-2;
+}
+
+.vintage-button-outline {
+  @apply border border-border bg-white/5 text-text-main px-6 py-2.5 font-sans font-medium rounded-xl transition-all hover:bg-white/10 hover:border-text-muted/50 active:scale-[0.98] flex items-center justify-center gap-2;
+}
+
+.vintage-tag {
+  @apply font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/5 border border-border text-text-muted inline-block;
+}
+
+@keyframes loading-bar {
+  0% { left: 0; width: 0; opacity: 1; }
+  50% { left: 0; width: 100%; opacity: 1; }
+  100% { left: 100%; width: 0; opacity: 0; }
+}
